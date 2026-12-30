@@ -1,0 +1,71 @@
+{
+  "name": "spike_square_drive",
+  "description": "Drives a SPIKE Prime robot in a square with a reusable turn custom block and displays status on the 5x5 matrix.",
+  "hub": "spike_prime",
+  "hardware": {
+    "left_motor": "A",
+    "right_motor": "B",
+    "wheel_diameter_mm": 56.0,
+    "axle_track_mm": 112.0
+  },
+  "procedures": [
+    {
+      "name": "corner_beep",
+      "params": [],
+      "actions": [
+        {
+          "kind": "beep",
+          "note": 72,
+          "duration": 0.15
+        },
+        {
+          "kind": "turn_degrees",
+          "direction": "right",
+          "angle": 90
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "name": "Drive Square",
+      "trigger": {
+        "kind": "program_start"
+      },
+      "actions": [
+        {
+          "kind": "set_drive_motors",
+          "left_port": "A",
+          "right_port": "B"
+        },
+        {
+          "kind": "set_drive_speed",
+          "speed": 50
+        },
+        {
+          "kind": "display_text",
+          "text": "GO"
+        },
+        {
+          "kind": "repeat",
+          "times": 4,
+          "body": [
+            {
+              "kind": "drive_for",
+              "direction": "forward",
+              "value": 30,
+              "unit": "cm"
+            },
+            {
+              "kind": "call_procedure",
+              "name": "corner_beep"
+            }
+          ]
+        },
+        {
+          "kind": "stop_driving"
+        }
+      ]
+    }
+  ]
+}

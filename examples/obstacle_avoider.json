@@ -1,0 +1,97 @@
+{
+  "name": "ev3_obstacle_avoider",
+  "description": "Drives forward until ultrasonic sensor detects an obstacle closer than 20 cm, then reverses and turns right 90 degrees.",
+  "hub": "ev3",
+  "hardware": {
+    "left_motor": "B",
+    "right_motor": "C",
+    "wheel_diameter_mm": 56.0,
+    "axle_track_mm": 114.0,
+    "sensors": [
+      {
+        "port": "4",
+        "sensor_type": "ultrasonic"
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "name": "Avoid Obstacles",
+      "trigger": {
+        "kind": "program_start"
+      },
+      "actions": [
+        {
+          "kind": "set_drive_motors",
+          "left_port": "B",
+          "right_port": "C"
+        },
+        {
+          "kind": "set_drive_speed",
+          "speed": 45
+        },
+        {
+          "kind": "set_light",
+          "color": "green"
+        },
+        {
+          "kind": "forever",
+          "body": [
+            {
+              "kind": "if_else",
+              "condition": {
+                "kind": "binary",
+                "op": "<",
+                "left": {
+                  "kind": "sensor",
+                  "sensor_type": "ultrasonic",
+                  "metric": "distance_cm",
+                  "port": "4"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 20
+                }
+              },
+              "body": [
+                {
+                  "kind": "set_light",
+                  "color": "red"
+                },
+                {
+                  "kind": "stop_driving"
+                },
+                {
+                  "kind": "beep",
+                  "note": 60,
+                  "duration": 0.2
+                },
+                {
+                  "kind": "drive_for",
+                  "direction": "backward",
+                  "value": 1,
+                  "unit": "rotations"
+                },
+                {
+                  "kind": "turn_degrees",
+                  "direction": "right",
+                  "angle": 90
+                },
+                {
+                  "kind": "set_light",
+                  "color": "green"
+                }
+              ],
+              "else_body": [
+                {
+                  "kind": "start_driving",
+                  "direction": "forward"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
