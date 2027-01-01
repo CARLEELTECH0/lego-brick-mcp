@@ -19,24 +19,42 @@ async def task_1():
     global dist_to_mine_dock_cm, dist_to_city_dock_cm
     motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
     motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
-    drive_velocity = int((35) * 7.2)  # deg/s
     await light_matrix.write('R5')
     light.color(light.POWER, getattr(color, 'MAGENTA', color.GREEN))
     motion_sensor.reset_yaw(0)
-    await motor_pair.move_for_degrees(motor_pair.PAIR_1, dist_to_mine_dock_cm, 0, velocity=drive_velocity)
+    motor.reset_relative_position(port.B, 0)
+    while not ((motor.relative_position(port.B) > (dist_to_mine_dock_cm * 20.5))):
+        motor_pair.move_tank(motor_pair.PAIR_1, int(((35 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((35 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
+        await runloop.sleep_ms(10)
+    motor_pair.stop(motor_pair.PAIR_1)
     await runloop.sleep_ms(300)
-    drive_velocity = int((28) * 7.2)  # deg/s
-    await motor_pair.move_for_degrees(motor_pair.PAIR_1, 491, 0, velocity=-drive_velocity)
-    drive_velocity = int((40) * 7.2)  # deg/s
-    await motor_pair.move_for_degrees(motor_pair.PAIR_1, 110, -100, velocity=drive_velocity)
-    await motor_pair.move_for_degrees(motor_pair.PAIR_1, dist_to_city_dock_cm, 0, velocity=drive_velocity)
+    motion_sensor.reset_yaw(0)
+    motor.reset_relative_position(port.B, 0)
+    while not ((motor.relative_position(port.B) < (491 * -1))):
+        motor_pair.move_tank(motor_pair.PAIR_1, int(((-28 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((-28 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
+        await runloop.sleep_ms(10)
+    motor_pair.stop(motor_pair.PAIR_1)
+    motion_sensor.reset_yaw(0)
+    motor_pair.move_tank(motor_pair.PAIR_1, int((-25) * 7.2), int((25) * 7.2))
+    await runloop.until(lambda: ((motion_sensor.tilt_angles()[0] / 10) < -53))
+    motor_pair.stop(motor_pair.PAIR_1)
+    motion_sensor.reset_yaw(0)
+    motor.reset_relative_position(port.B, 0)
+    while not ((motor.relative_position(port.B) > (dist_to_city_dock_cm * 20.5))):
+        motor_pair.move_tank(motor_pair.PAIR_1, int(((40 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((40 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
+        await runloop.sleep_ms(10)
+    motor_pair.stop(motor_pair.PAIR_1)
     for _ in range(int(3)):
         await motor_pair.move_for_degrees(motor_pair.PAIR_1, 61, 0, velocity=-drive_velocity)
         await motor_pair.move_for_degrees(motor_pair.PAIR_1, 61, 0, velocity=drive_velocity)
     await runloop.sleep_ms(300)
-    await motor_pair.move_for_degrees(motor_pair.PAIR_1, 614, 0, velocity=-drive_velocity)
+    motion_sensor.reset_yaw(0)
+    motor.reset_relative_position(port.B, 0)
+    while not ((motor.relative_position(port.B) < (614 * -1))):
+        motor_pair.move_tank(motor_pair.PAIR_1, int(((-45 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((-45 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
+        await runloop.sleep_ms(10)
+    motor_pair.stop(motor_pair.PAIR_1)
     await sound.beep(1047, 400, 100)
     light.color(light.POWER, getattr(color, 'GREEN', color.GREEN))
-    motor_pair.stop(motor_pair.PAIR_1)
 
 runloop.run(task_1())

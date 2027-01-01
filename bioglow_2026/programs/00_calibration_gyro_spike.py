@@ -12,27 +12,31 @@ from hub import button, light, light_matrix, motion_sensor, port, sound
 
 drive_velocity = 360
 test_cm = 30
-turn_deg = 88
 
 async def task_1():
     global drive_velocity
-    global test_cm, turn_deg
+    global test_cm
     motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
     motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
-    drive_velocity = int((40) * 7.2)  # deg/s
     await light_matrix.write('CAL')
     light.color(light.POWER, getattr(color, 'CYAN', color.GREEN))
     motion_sensor.reset_yaw(0)
-    await motor_pair.move_for_degrees(motor_pair.PAIR_1, 614, 0, velocity=drive_velocity)
-    await runloop.sleep_ms(500)
+    motor.reset_relative_position(port.B, 0)
+    while not ((motor.relative_position(port.B) > (test_cm * 20.5))):
+        motor_pair.move_tank(motor_pair.PAIR_1, int(((40 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((40 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
+        await runloop.sleep_ms(10)
+    motor_pair.stop(motor_pair.PAIR_1)
     await sound.beep(262, 200, 100)
-    await motor_pair.move_for_degrees(motor_pair.PAIR_1, 180, 100, velocity=drive_velocity)
+    await runloop.sleep_ms(500)
+    motion_sensor.reset_yaw(0)
+    motor_pair.move_tank(motor_pair.PAIR_1, int((25) * 7.2), int((-25) * 7.2))
+    await runloop.until(lambda: ((motion_sensor.tilt_angles()[0] / 10) > 88))
+    motor_pair.stop(motor_pair.PAIR_1)
     await runloop.sleep_ms(500)
     await motor.run_for_degrees(port.C, 90, int((40) * 7.2))
     await runloop.sleep_ms(300)
     await motor.run_for_degrees(port.C, 90, -int((40) * 7.2))
     await sound.beep(523, 300, 100)
     light.color(light.POWER, getattr(color, 'GREEN', color.GREEN))
-    motor_pair.stop(motor_pair.PAIR_1)
 
 runloop.run(task_1())

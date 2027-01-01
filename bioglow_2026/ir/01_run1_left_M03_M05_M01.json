@@ -1,6 +1,6 @@
 {
   "name": "01_BIOGLOW_Run1_M03_M05_M01",
-  "description": "Left Launch (100% Passive Front Pusher + Protruding Axle + Side Flick): M03 Flip the Rock, M05 Reaching Roots, M01 Drone Survey.",
+  "description": "Left Launch (100% Passive, Closed-Loop Gyro): M03 Flip the Rock, M05 Reaching Roots, M01 Drone Survey.",
   "hub": "spike_prime",
   "slot_index": 1,
   "hardware": {
@@ -53,7 +53,7 @@
   "procedures": [],
   "scripts": [
     {
-      "name": "Run 1 - Left Quick Wins (Passive)",
+      "name": "Run 1 - Left Quick Wins (Gyro + Passive)",
       "trigger": {
         "kind": "program_start",
         "button": "center",
@@ -69,17 +69,6 @@
           "right_port": "B",
           "direction": "forward",
           "unit": "rotations",
-          "line": 1,
-          "wait_done": true,
-          "body": [],
-          "else_body": [],
-          "args": []
-        },
-        {
-          "kind": "set_drive_speed",
-          "direction": "forward",
-          "unit": "rotations",
-          "speed": 45,
           "line": 1,
           "wait_done": true,
           "body": [],
@@ -119,13 +108,103 @@
           "args": []
         },
         {
-          "kind": "drive_for",
+          "kind": "motor_reset",
+          "port": "B",
           "direction": "forward",
-          "value": {
-            "kind": "var",
-            "name": "dist_to_m03_cm"
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "repeat_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": ">",
+            "left": {
+              "kind": "motor_position",
+              "port": "B"
+            },
+            "right": {
+              "kind": "binary",
+              "op": "*",
+              "left": {
+                "kind": "var",
+                "name": "dist_to_m03_cm"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 20.5
+              }
+            }
           },
-          "unit": "cm",
+          "body": [
+            {
+              "kind": "drive_tank",
+              "direction": "forward",
+              "unit": "rotations",
+              "left_speed": {
+                "kind": "binary",
+                "op": "-",
+                "left": {
+                  "kind": "literal",
+                  "value": 45
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "right_speed": {
+                "kind": "binary",
+                "op": "+",
+                "left": {
+                  "kind": "literal",
+                  "value": 45
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "line": 1,
+              "wait_done": true,
+              "body": [],
+              "else_body": [],
+              "args": []
+            }
+          ],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
           "line": 1,
           "wait_done": true,
           "body": [],
@@ -144,32 +223,9 @@
           "args": []
         },
         {
-          "kind": "drive_for",
-          "direction": "backward",
-          "value": 12,
-          "unit": "cm",
-          "line": 1,
-          "wait_done": true,
-          "body": [],
-          "else_body": [],
-          "args": []
-        },
-        {
-          "kind": "turn_degrees",
-          "direction": "right",
-          "unit": "rotations",
-          "angle": 42,
-          "line": 1,
-          "wait_done": true,
-          "body": [],
-          "else_body": [],
-          "args": []
-        },
-        {
-          "kind": "set_drive_speed",
+          "kind": "reset_gyro",
           "direction": "forward",
           "unit": "rotations",
-          "speed": 65,
           "line": 1,
           "wait_done": true,
           "body": [],
@@ -177,46 +233,103 @@
           "args": []
         },
         {
-          "kind": "drive_for",
+          "kind": "motor_reset",
+          "port": "B",
           "direction": "forward",
-          "value": {
-            "kind": "var",
-            "name": "dist_to_m05_cm"
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "repeat_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": "<",
+            "left": {
+              "kind": "motor_position",
+              "port": "B"
+            },
+            "right": {
+              "kind": "binary",
+              "op": "*",
+              "left": {
+                "kind": "literal",
+                "value": 246
+              },
+              "right": {
+                "kind": "literal",
+                "value": -1
+              }
+            }
           },
-          "unit": "cm",
-          "line": 1,
-          "wait_done": true,
-          "body": [],
+          "body": [
+            {
+              "kind": "drive_tank",
+              "direction": "forward",
+              "unit": "rotations",
+              "left_speed": {
+                "kind": "binary",
+                "op": "-",
+                "left": {
+                  "kind": "literal",
+                  "value": -45
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "right_speed": {
+                "kind": "binary",
+                "op": "+",
+                "left": {
+                  "kind": "literal",
+                  "value": -45
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "line": 1,
+              "wait_done": true,
+              "body": [],
+              "else_body": [],
+              "args": []
+            }
+          ],
           "else_body": [],
           "args": []
         },
         {
-          "kind": "turn_degrees",
-          "direction": "left",
-          "unit": "rotations",
-          "angle": 35,
-          "line": 1,
-          "wait_done": true,
-          "body": [],
-          "else_body": [],
-          "args": []
-        },
-        {
-          "kind": "drive_for",
-          "direction": "backward",
-          "value": 18,
-          "unit": "cm",
-          "line": 1,
-          "wait_done": true,
-          "body": [],
-          "else_body": [],
-          "args": []
-        },
-        {
-          "kind": "set_drive_speed",
+          "kind": "stop_driving",
           "direction": "forward",
           "unit": "rotations",
-          "speed": 40,
           "line": 1,
           "wait_done": true,
           "body": [],
@@ -224,35 +337,54 @@
           "args": []
         },
         {
-          "kind": "turn_degrees",
-          "direction": "left",
-          "unit": "rotations",
-          "angle": 7,
-          "line": 1,
-          "wait_done": true,
-          "body": [],
-          "else_body": [],
-          "args": []
-        },
-        {
-          "kind": "drive_for",
+          "kind": "reset_gyro",
           "direction": "forward",
-          "value": {
-            "kind": "var",
-            "name": "dist_to_m01_cm"
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_tank",
+          "direction": "forward",
+          "unit": "rotations",
+          "left_speed": 25,
+          "right_speed": -25,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "wait_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": ">",
+            "left": {
+              "kind": "sensor",
+              "sensor_type": "gyro",
+              "metric": "angle"
+            },
+            "right": {
+              "kind": "literal",
+              "value": 40
+            }
           },
-          "unit": "cm",
-          "line": 1,
-          "wait_done": true,
           "body": [],
           "else_body": [],
           "args": []
         },
         {
-          "kind": "set_drive_speed",
+          "kind": "stop_driving",
           "direction": "forward",
           "unit": "rotations",
-          "speed": 30,
           "line": 1,
           "wait_done": true,
           "body": [],
@@ -260,13 +392,565 @@
           "args": []
         },
         {
-          "kind": "drive_for",
+          "kind": "reset_gyro",
           "direction": "forward",
-          "value": {
-            "kind": "var",
-            "name": "m01_push_cm"
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "motor_reset",
+          "port": "B",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "repeat_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": ">",
+            "left": {
+              "kind": "motor_position",
+              "port": "B"
+            },
+            "right": {
+              "kind": "binary",
+              "op": "*",
+              "left": {
+                "kind": "var",
+                "name": "dist_to_m05_cm"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 20.5
+              }
+            }
           },
-          "unit": "cm",
+          "body": [
+            {
+              "kind": "drive_tank",
+              "direction": "forward",
+              "unit": "rotations",
+              "left_speed": {
+                "kind": "binary",
+                "op": "-",
+                "left": {
+                  "kind": "literal",
+                  "value": 65
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "right_speed": {
+                "kind": "binary",
+                "op": "+",
+                "left": {
+                  "kind": "literal",
+                  "value": 65
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "line": 1,
+              "wait_done": true,
+              "body": [],
+              "else_body": [],
+              "args": []
+            }
+          ],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "reset_gyro",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_tank",
+          "direction": "forward",
+          "unit": "rotations",
+          "left_speed": -25,
+          "right_speed": 25,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "wait_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": "<",
+            "left": {
+              "kind": "sensor",
+              "sensor_type": "gyro",
+              "metric": "angle"
+            },
+            "right": {
+              "kind": "literal",
+              "value": -33
+            }
+          },
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "reset_gyro",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "motor_reset",
+          "port": "B",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "repeat_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": "<",
+            "left": {
+              "kind": "motor_position",
+              "port": "B"
+            },
+            "right": {
+              "kind": "binary",
+              "op": "*",
+              "left": {
+                "kind": "literal",
+                "value": 368
+              },
+              "right": {
+                "kind": "literal",
+                "value": -1
+              }
+            }
+          },
+          "body": [
+            {
+              "kind": "drive_tank",
+              "direction": "forward",
+              "unit": "rotations",
+              "left_speed": {
+                "kind": "binary",
+                "op": "-",
+                "left": {
+                  "kind": "literal",
+                  "value": -45
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "right_speed": {
+                "kind": "binary",
+                "op": "+",
+                "left": {
+                  "kind": "literal",
+                  "value": -45
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "line": 1,
+              "wait_done": true,
+              "body": [],
+              "else_body": [],
+              "args": []
+            }
+          ],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "reset_gyro",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_tank",
+          "direction": "forward",
+          "unit": "rotations",
+          "left_speed": -22,
+          "right_speed": 22,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "wait_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": "<",
+            "left": {
+              "kind": "sensor",
+              "sensor_type": "gyro",
+              "metric": "angle"
+            },
+            "right": {
+              "kind": "literal",
+              "value": -5
+            }
+          },
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "reset_gyro",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "motor_reset",
+          "port": "B",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "repeat_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": ">",
+            "left": {
+              "kind": "motor_position",
+              "port": "B"
+            },
+            "right": {
+              "kind": "binary",
+              "op": "*",
+              "left": {
+                "kind": "var",
+                "name": "dist_to_m01_cm"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 20.5
+              }
+            }
+          },
+          "body": [
+            {
+              "kind": "drive_tank",
+              "direction": "forward",
+              "unit": "rotations",
+              "left_speed": {
+                "kind": "binary",
+                "op": "-",
+                "left": {
+                  "kind": "literal",
+                  "value": 40
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "right_speed": {
+                "kind": "binary",
+                "op": "+",
+                "left": {
+                  "kind": "literal",
+                  "value": 40
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "line": 1,
+              "wait_done": true,
+              "body": [],
+              "else_body": [],
+              "args": []
+            }
+          ],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "reset_gyro",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "motor_reset",
+          "port": "B",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "repeat_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": ">",
+            "left": {
+              "kind": "motor_position",
+              "port": "B"
+            },
+            "right": {
+              "kind": "binary",
+              "op": "*",
+              "left": {
+                "kind": "var",
+                "name": "m01_push_cm"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 20.5
+              }
+            }
+          },
+          "body": [
+            {
+              "kind": "drive_tank",
+              "direction": "forward",
+              "unit": "rotations",
+              "left_speed": {
+                "kind": "binary",
+                "op": "-",
+                "left": {
+                  "kind": "literal",
+                  "value": 30
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "right_speed": {
+                "kind": "binary",
+                "op": "+",
+                "left": {
+                  "kind": "literal",
+                  "value": 30
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "line": 1,
+              "wait_done": true,
+              "body": [],
+              "else_body": [],
+              "args": []
+            }
+          ],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
           "line": 1,
           "wait_done": true,
           "body": [],
@@ -285,10 +969,9 @@
           "args": []
         },
         {
-          "kind": "set_drive_speed",
+          "kind": "reset_gyro",
           "direction": "forward",
           "unit": "rotations",
-          "speed": 60,
           "line": 1,
           "wait_done": true,
           "body": [],
@@ -296,10 +979,103 @@
           "args": []
         },
         {
-          "kind": "drive_for",
-          "direction": "backward",
-          "value": 75,
-          "unit": "cm",
+          "kind": "motor_reset",
+          "port": "B",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "repeat_until",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "condition": {
+            "kind": "binary",
+            "op": "<",
+            "left": {
+              "kind": "motor_position",
+              "port": "B"
+            },
+            "right": {
+              "kind": "binary",
+              "op": "*",
+              "left": {
+                "kind": "literal",
+                "value": 1534
+              },
+              "right": {
+                "kind": "literal",
+                "value": -1
+              }
+            }
+          },
+          "body": [
+            {
+              "kind": "drive_tank",
+              "direction": "forward",
+              "unit": "rotations",
+              "left_speed": {
+                "kind": "binary",
+                "op": "-",
+                "left": {
+                  "kind": "literal",
+                  "value": -60
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "right_speed": {
+                "kind": "binary",
+                "op": "+",
+                "left": {
+                  "kind": "literal",
+                  "value": -60
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "*",
+                  "left": {
+                    "kind": "sensor",
+                    "sensor_type": "gyro",
+                    "metric": "angle"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2.0
+                  }
+                }
+              },
+              "line": 1,
+              "wait_done": true,
+              "body": [],
+              "else_body": [],
+              "args": []
+            }
+          ],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
           "line": 1,
           "wait_done": true,
           "body": [],
@@ -313,16 +1089,6 @@
           "line": 1,
           "note": 72,
           "duration": 0.25,
-          "wait_done": true,
-          "body": [],
-          "else_body": [],
-          "args": []
-        },
-        {
-          "kind": "stop_driving",
-          "direction": "forward",
-          "unit": "rotations",
-          "line": 1,
           "wait_done": true,
           "body": [],
           "else_body": [],

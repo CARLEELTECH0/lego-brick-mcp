@@ -189,6 +189,7 @@ def build_sb3_project_dict(
     extension_urls: dict[str, str] | None = None,
     vm_version: str = "2.3.0",
     agent: str = "lego-brick-mcp",
+    vars_on_sprite: bool = False,
 ) -> tuple[dict[str, Any], dict[str, bytes]]:
     """Construct a complete Scratch 3.0 `project.json` dict plus its MD5 asset byte map."""
     backdrop_bytes = STAGE_BACKDROP_SVG.encode("utf-8")
@@ -203,7 +204,6 @@ def build_sb3_project_dict(
 
     sg = stage_graph or BlockGraph("stage")
 
-    # Variables & broadcasts live on the Stage in Scratch 3.0 so all sprites/blocks can share them
     merged_vars = {**sg.variables, **sprite_graph.variables}
     merged_lists = {**sg.lists, **sprite_graph.lists}
     merged_broadcasts = {**sg.broadcasts, **sprite_graph.broadcasts}
@@ -211,8 +211,8 @@ def build_sb3_project_dict(
     stage_target: dict[str, Any] = {
         "isStage": True,
         "name": "Stage",
-        "variables": merged_vars,
-        "lists": merged_lists,
+        "variables": {} if vars_on_sprite else merged_vars,
+        "lists": {} if vars_on_sprite else merged_lists,
         "broadcasts": merged_broadcasts,
         "blocks": sg.blocks,
         "comments": {},
@@ -240,8 +240,8 @@ def build_sb3_project_dict(
     sprite_target: dict[str, Any] = {
         "isStage": False,
         "name": sprite_name,
-        "variables": {},
-        "lists": {},
+        "variables": merged_vars if vars_on_sprite else {},
+        "lists": merged_lists if vars_on_sprite else {},
         "broadcasts": {},
         "blocks": sprite_graph.blocks,
         "comments": {},

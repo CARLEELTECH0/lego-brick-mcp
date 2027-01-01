@@ -263,9 +263,15 @@ def _lift_chain(blocks: dict[str, Any], start_id: str | None, discovered_sensors
             rp = EV3_OUTPUT_CODE_TO_PORT.get(_input_str(blocks, inputs.get("RIGHT_PORT"), "3"), "C")
             actions.append(Action(kind="set_drive_motors", left_port=lp, right_port=rp))
         elif op == "flippermove_setMovementPair":
-            pair = _input_str(blocks, inputs.get("PAIR"), "A+B")
-            parts = pair.split("+") if "+" in pair else ["A", "B"]
-            actions.append(Action(kind="set_drive_motors", left_port=parts[0], right_port=parts[1] if len(parts) > 1 else "B"))
+            pair = _input_str(blocks, inputs.get("PAIR"), "AB")
+            if "+" in pair:
+                parts = pair.split("+")
+                lp, rp = parts[0], parts[1] if len(parts) > 1 else "B"
+            elif len(pair) >= 2:
+                lp, rp = pair[0], pair[1]
+            else:
+                lp, rp = "A", "B"
+            actions.append(Action(kind="set_drive_motors", left_port=lp, right_port=rp))
         elif op in ("ev3move_movementSpeed", "flippermove_movementSpeed"):
             actions.append(Action(kind="set_drive_speed", speed=_input_num(blocks, inputs.get("SPEED"), 50)))
         elif op in ("ev3move_move", "flippermove_move"):
@@ -369,8 +375,10 @@ def decompile_to_ir(path: str | Path, target_hub: HubId | None = None) -> RobotP
     stage = next((t for t in pj["targets"] if t.get("isStage")), pj["targets"][0])
     sprite = next((t for t in pj["targets"] if not t.get("isStage")), pj["targets"][0])
 
-    variables = {str(v[0]): v[1] for v in (stage.get("variables") or {}).values() if isinstance(v, list) and len(v) >= 2}
-    lists = {str(l[0]): list(l[1]) for l in (stage.get("lists") or {}).values() if isinstance(l, list) and len(l) >= 2}
+    raw_vars = {**(stage.get("variables") or {}), **(sprite.get("variables") or {})}
+    raw_lists = {**(stage.get("lists") or {}), **(sprite.get("lists") or {})}
+    variables = {str(v[0]): v[1] for v in raw_vars.values() if isinstance(v, list) and len(v) >= 2}
+    lists = {str(l[0]): list(l[1]) for l in raw_lists.values() if isinstance(l, list) and len(l) >= 2}
 
     blocks = sprite.get("blocks") or {}
     discovered_sensors: dict[tuple[str, str], SensorConfig] = {}

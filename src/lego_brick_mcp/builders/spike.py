@@ -159,7 +159,7 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
             rp = self._port(action.right_port or hw.right_motor, "B")
             bid = self.graph.add_block("flippermove_setMovementPair")
             self.graph.blocks[bid]["inputs"]["PAIR"] = self.graph.add_shadow_menu(
-                "flippermove_movement-port-selector", "field_flippermove_movement-port-selector", f"{lp}+{rp}", bid
+                "flippermove_movement-port-selector", "field_flippermove_movement-port-selector", f"{lp}{rp}", bid
             )
             return bid
 
@@ -244,7 +244,7 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
             if action.speed is not None:
                 bid = self.graph.add_block("flippermoremotor_motorTurnForSpeed", fields={"UNIT": [unit, None]})
                 self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
-                    "flippermoremotor_multiple-port-selector", "field_flippermoremotor_multiple-port-selector", port, bid
+                    "flippermotor_single-motor-selector", "field_flippermotor_single-motor-selector", port, bid
                 )
                 self.graph.blocks[bid]["inputs"]["VALUE"] = self.compile_value_input(
                     action.value if action.value is not None else 1, bid, numeric=True
@@ -253,7 +253,7 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
                 return bid
             bid = self.graph.add_block("flippermotor_motorTurnForDirection", fields={"UNIT": [unit, None]})
             self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
-                "flippermotor_multiple-port-selector", "field_flippermotor_multiple-port-selector", port, bid
+                "flippermotor_single-motor-selector", "field_flippermotor_single-motor-selector", port, bid
             )
             self.graph.blocks[bid]["inputs"]["DIRECTION"] = self.graph.add_shadow_menu(
                 "flippermotor_custom-icon-direction", "field_flippermotor_custom-icon-direction", self._motor_dir(action.direction), bid
@@ -268,13 +268,13 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
             if action.speed is not None:
                 bid = self.graph.add_block("flippermoremotor_motorStartSpeed")
                 self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
-                    "flippermoremotor_multiple-port-selector", "field_flippermoremotor_multiple-port-selector", port, bid
+                    "flippermotor_single-motor-selector", "field_flippermotor_single-motor-selector", port, bid
                 )
                 self.graph.blocks[bid]["inputs"]["SPEED"] = self.compile_value_input(action.speed, bid, numeric=True)
                 return bid
             bid = self.graph.add_block("flippermotor_motorStartDirection")
             self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
-                "flippermotor_multiple-port-selector", "field_flippermotor_multiple-port-selector", port, bid
+                "flippermotor_single-motor-selector", "field_flippermotor_single-motor-selector", port, bid
             )
             self.graph.blocks[bid]["inputs"]["DIRECTION"] = self.graph.add_shadow_menu(
                 "flippermotor_custom-icon-direction", "field_flippermotor_custom-icon-direction", self._motor_dir(action.direction), bid
@@ -285,7 +285,7 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
             port = self._port(action.port, "A")
             bid = self.graph.add_block("flippermotor_motorStop")
             self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
-                "flippermotor_multiple-port-selector", "field_flippermotor_multiple-port-selector", port, bid
+                "flippermotor_single-motor-selector", "field_flippermotor_single-motor-selector", port, bid
             )
             return bid
 
@@ -293,7 +293,7 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
             port = self._port(action.port, "A")
             bid = self.graph.add_block("flippermotor_motorSetSpeed")
             self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
-                "flippermotor_multiple-port-selector", "field_flippermotor_multiple-port-selector", port, bid
+                "flippermotor_single-motor-selector", "field_flippermotor_single-motor-selector", port, bid
             )
             self.graph.blocks[bid]["inputs"]["SPEED"] = self.compile_value_input(
                 action.speed if action.speed is not None else 50, bid, numeric=True
@@ -304,7 +304,7 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
             port = self._port(action.port, "A")
             bid = self.graph.add_block("flippermoremotor_motorSetDegreeCounted")
             self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
-                "flippermoremotor_multiple-port-selector", "field_flippermoremotor_multiple-port-selector", port, bid
+                "flippermotor_single-motor-selector", "field_flippermotor_single-motor-selector", port, bid
             )
             self.graph.blocks[bid]["inputs"]["VALUE"] = self.graph.num_input(0)
             return bid
@@ -317,7 +317,6 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
         if k == "display_image":
             opcode = "flipperlight_lightDisplayImageOnForTime" if action.duration is not None else "flipperlight_lightDisplayImageOn"
             bid = self.graph.add_block(opcode)
-            # 5x5 happy face default 25-digit brightness string
             matrix_str = action.image if (action.image and len(action.image) == 25 and action.image.isdigit()) else "0909009090000009000909990"
             self.graph.blocks[bid]["inputs"]["MATRIX"] = self.graph.add_shadow_menu(
                 "flipperlight_matrix-5x5-brightness-image", "field_flipperlight_matrix-5x5-brightness-image", matrix_str, bid
@@ -338,10 +337,12 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
             return bid
 
         if k == "beep":
-            note = action.note if action.note is not None else 60
+            note = int(action.note) if action.note is not None else 60
             dur = action.duration if action.duration is not None else 0.5
             bid = self.graph.add_block("flippersound_beepForTime")
-            self.graph.blocks[bid]["inputs"]["NOTE"] = self.graph.num_input(note)
+            self.graph.blocks[bid]["inputs"]["NOTE"] = self.graph.add_shadow_menu(
+                "flippersound_custom-piano", "field_flippersound_custom-piano", str(note), bid
+            )
             self.graph.blocks[bid]["inputs"]["DURATION"] = self.compile_value_input(dur, bid, numeric=True)
             return bid
 
@@ -372,7 +373,7 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
             port = self._port(expr.port, hw.left_motor)
             bid = self.graph.add_block("flippermoremotor_position", parent=parent_id)
             self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
-                "flippermoremotor_single-motor-selector", "field_flippermoremotor_single-motor-selector", port, bid
+                "flippermotor_single-motor-selector", "field_flippermotor_single-motor-selector", port, bid
             )
             return bid
 
@@ -413,11 +414,11 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
                 )
                 return bid
             if st == "gyro":
-                return self.graph.add_block(
-                    "flippersensors_orientationAxis",
-                    parent=parent_id,
-                    fields={"AXIS": ["yaw", None]},
+                bid = self.graph.add_block("flippersensors_orientationAxis", parent=parent_id)
+                self.graph.blocks[bid]["inputs"]["AXIS"] = self.graph.add_shadow_menu(
+                    "flippersensors_custom-icon-orientation", "field_flippersensors_custom-icon-orientation", "yaw", bid
                 )
+                return bid
         return None
 
 
@@ -435,18 +436,16 @@ def _spike_manifest(program: RobotProgram, proj_type: str, size: int, extensions
         "size": size,
         "name": program.name,
         "slotIndex": program.slot_index,
-        "workspaceX": 0,
-        "workspaceY": 0,
-        "zoomLevel": 0.7,
-        "hardware": {
-            proj_type: {
-                "name": "SPIKE Hub",
-                "type": hw_type,
-                "connection": "usb",
-            }
+        "workspaceX": 120,
+        "workspaceY": 120,
+        "zoomLevel": 0.6,
+        "hardware": {},
+        "state": {
+            "playMode": "download",
+            "canvasDrawerOpen": False,
         },
-        "state": {"canvasDrawerOpen": False},
         "extraFiles": [],
+        "lastConnectedHubType": hw_type,
         "extensions": extensions or [],
     }
 
@@ -456,10 +455,12 @@ def build_spike_llsp3(program: RobotProgram) -> bytes:
     compiler = SpikeWordBlocksCompiler(program)
     graph = compiler.compile_all()
     project_json, assets = build_sb3_project_dict(
-        sprite_name=program.name,
+        sprite_name="Sprite1",
         sprite_graph=graph,
         extensions=compiler.extensions,
-        agent="lego-brick-mcp/spike-word-blocks",
+        vm_version="1.2.58",
+        agent="",
+        vars_on_sprite=True,
     )
     sb3_bytes = pack_sb3_bytes(project_json, assets)
     manifest = _spike_manifest(program, "word-blocks", len(sb3_bytes), compiler.extensions)
@@ -468,6 +469,7 @@ def build_spike_llsp3(program: RobotProgram) -> bytes:
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("manifest.json", json.dumps(manifest, indent=2))
         zf.writestr("icon.svg", LEGO_ICON_SVG)
+        zf.writestr("monitors.json", "[]")
         zf.writestr("scratch.sb3", sb3_bytes)
     return buf.getvalue()
 
