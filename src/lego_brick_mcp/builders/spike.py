@@ -507,6 +507,8 @@ def _spike_py_expr(expr: Expr | Any, hw: Any) -> str:
         return f"button.pressed(button.{btn}) > 0"
     if expr.kind == "not" and expr.operand:
         return f"(not ({_spike_py_expr(expr.operand, hw)}))"
+    if expr.kind == "abs" and expr.operand:
+        return f"abs({_spike_py_expr(expr.operand, hw)})"
     if expr.kind == "binary" and expr.op:
         op = "%" if expr.op == "mod" else expr.op
         return f"({_spike_py_expr(expr.left, hw)} {op} {_spike_py_expr(expr.right, hw)})"

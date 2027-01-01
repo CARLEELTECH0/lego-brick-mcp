@@ -125,8 +125,11 @@
             "kind": "binary",
             "op": ">",
             "left": {
-              "kind": "motor_position",
-              "port": "B"
+              "kind": "abs",
+              "operand": {
+                "kind": "motor_position",
+                "port": "B"
+              }
             },
             "right": {
               "kind": "binary",
@@ -263,9 +266,12 @@
             "kind": "binary",
             "op": ">",
             "left": {
-              "kind": "sensor",
-              "sensor_type": "gyro",
-              "metric": "angle"
+              "kind": "abs",
+              "operand": {
+                "kind": "sensor",
+                "sensor_type": "gyro",
+                "metric": "angle"
+              }
             },
             "right": {
               "kind": "literal",

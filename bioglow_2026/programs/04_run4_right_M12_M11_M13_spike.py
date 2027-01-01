@@ -24,7 +24,7 @@ async def task_1():
     light.color(light.POWER, getattr(color, 'BLUE', color.GREEN))
     motion_sensor.reset_yaw(0)
     motor.reset_relative_position(port.B, 0)
-    while not ((motor.relative_position(port.B) > (dist_to_m12_cm * 20.5))):
+    while not ((abs(motor.relative_position(port.B)) > (dist_to_m12_cm * 20.5))):
         motor_pair.move_tank(motor_pair.PAIR_1, int(((40 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((40 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
         await runloop.sleep_ms(10)
     motor_pair.stop(motor_pair.PAIR_1)
@@ -32,42 +32,42 @@ async def task_1():
     await motor.run_for_degrees(port.C, 65, int((35) * 7.2))
     motion_sensor.reset_yaw(0)
     motor.reset_relative_position(port.B, 0)
-    while not ((motor.relative_position(port.B) < (286 * -1))):
+    while not ((abs(motor.relative_position(port.B)) > 286)):
         motor_pair.move_tank(motor_pair.PAIR_1, int(((-35 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((-35 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
         await runloop.sleep_ms(10)
     motor_pair.stop(motor_pair.PAIR_1)
     await motor.run_for_degrees(port.C, 65, -int((35) * 7.2))
     motion_sensor.reset_yaw(0)
     motor_pair.move_tank(motor_pair.PAIR_1, int((-25) * 7.2), int((25) * 7.2))
-    await runloop.until(lambda: ((motion_sensor.tilt_angles()[0] / 10) < -43))
+    await runloop.until(lambda: (abs((motion_sensor.tilt_angles()[0] / 10)) > 43))
     motor_pair.stop(motor_pair.PAIR_1)
     motion_sensor.reset_yaw(0)
     motor.reset_relative_position(port.B, 0)
-    while not ((motor.relative_position(port.B) > (dist_to_m11_cm * 20.5))):
+    while not ((abs(motor.relative_position(port.B)) > (dist_to_m11_cm * 20.5))):
         motor_pair.move_tank(motor_pair.PAIR_1, int(((40 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((40 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
         await runloop.sleep_ms(10)
     motor_pair.stop(motor_pair.PAIR_1)
     await runloop.sleep_ms(200)
     motion_sensor.reset_yaw(0)
     motor.reset_relative_position(port.B, 0)
-    while not ((motor.relative_position(port.B) < (450 * -1))):
+    while not ((abs(motor.relative_position(port.B)) > 450)):
         motor_pair.move_tank(motor_pair.PAIR_1, int(((-30 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((-30 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
         await runloop.sleep_ms(10)
     motor_pair.stop(motor_pair.PAIR_1)
     motion_sensor.reset_yaw(0)
     motor_pair.move_tank(motor_pair.PAIR_1, int((25) * 7.2), int((-25) * 7.2))
-    await runloop.until(lambda: ((motion_sensor.tilt_angles()[0] / 10) > 38))
+    await runloop.until(lambda: (abs((motion_sensor.tilt_angles()[0] / 10)) > 38))
     motor_pair.stop(motor_pair.PAIR_1)
     motion_sensor.reset_yaw(0)
     motor.reset_relative_position(port.B, 0)
-    while not ((motor.relative_position(port.B) > (dist_to_farm_dock_cm * 20.5))):
+    while not ((abs(motor.relative_position(port.B)) > (dist_to_farm_dock_cm * 20.5))):
         motor_pair.move_tank(motor_pair.PAIR_1, int(((35 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((35 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
         await runloop.sleep_ms(10)
     motor_pair.stop(motor_pair.PAIR_1)
     await runloop.sleep_ms(350)
     motion_sensor.reset_yaw(0)
     motor.reset_relative_position(port.B, 0)
-    while not ((motor.relative_position(port.B) < (921 * -1))):
+    while not ((abs(motor.relative_position(port.B)) > 921)):
         motor_pair.move_tank(motor_pair.PAIR_1, int(((-45 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((-45 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
         await runloop.sleep_ms(10)
     motor_pair.stop(motor_pair.PAIR_1)

@@ -90,6 +90,7 @@ class Expr(BaseModel):
         "timer",
         "binary",
         "not",
+        "abs",
         "button_pressed",
     ] = "literal"
     # literal

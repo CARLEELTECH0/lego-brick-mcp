@@ -83,20 +83,12 @@ def gyro_straight(
     correction = Expr(kind="binary", op="*", left=yaw, right=Expr(kind="literal", value=kp))
     signed_speed = -abs(speed) if effective_backward else abs(speed)
 
-    if effective_backward:
-        cond = Expr(
-            kind="binary",
-            op="<",
-            left=Expr(kind="motor_position", port=encoder_port),
-            right=Expr(kind="binary", op="*", left=target_deg, right=Expr(kind="literal", value=-1)),
-        )
-    else:
-        cond = Expr(
-            kind="binary",
-            op=">",
-            left=Expr(kind="motor_position", port=encoder_port),
-            right=target_deg,
-        )
+    cond = Expr(
+        kind="binary",
+        op=">",
+        left=Expr(kind="abs", operand=Expr(kind="motor_position", port=encoder_port)),
+        right=target_deg,
+    )
 
     left_cmd = Expr(kind="binary", op="-", left=Expr(kind="literal", value=signed_speed), right=correction)
     right_cmd = Expr(kind="binary", op="+", left=Expr(kind="literal", value=signed_speed), right=correction)
@@ -115,20 +107,20 @@ def gyro_straight(
 
 def gyro_turn(degrees: float, speed: int = 25, invert_drive: bool = False) -> list[Action]:
     """Closed-loop Gyro-Turn in place (+degrees = right/clockwise, -degrees = left/counterclockwise)."""
-    yaw = Expr(kind="sensor", sensor_type="gyro", metric="angle")
+    abs_yaw = Expr(kind="abs", operand=Expr(kind="sensor", sensor_type="gyro", metric="angle"))
     mag = max(1, abs(degrees) - 2)
     sgn = -1 if invert_drive else 1
     if degrees >= 0:
         return [
             Action(kind="reset_gyro"),
             Action(kind="drive_tank", left_speed=sgn * abs(speed), right_speed=-sgn * abs(speed)),
-            Action(kind="wait_until", condition=Expr(kind="binary", op=">", left=yaw, right=Expr(kind="literal", value=mag))),
+            Action(kind="wait_until", condition=Expr(kind="binary", op=">", left=abs_yaw, right=Expr(kind="literal", value=mag))),
             Action(kind="stop_driving"),
         ]
     return [
         Action(kind="reset_gyro"),
         Action(kind="drive_tank", left_speed=-sgn * abs(speed), right_speed=sgn * abs(speed)),
-        Action(kind="wait_until", condition=Expr(kind="binary", op="<", left=yaw, right=Expr(kind="literal", value=-mag))),
+        Action(kind="wait_until", condition=Expr(kind="binary", op=">", left=abs_yaw, right=Expr(kind="literal", value=mag))),
         Action(kind="stop_driving"),
     ]
 

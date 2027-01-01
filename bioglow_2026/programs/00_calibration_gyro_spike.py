@@ -22,7 +22,7 @@ async def task_1():
     light.color(light.POWER, getattr(color, 'CYAN', color.GREEN))
     motion_sensor.reset_yaw(0)
     motor.reset_relative_position(port.B, 0)
-    while not ((motor.relative_position(port.B) > (test_cm * 20.5))):
+    while not ((abs(motor.relative_position(port.B)) > (test_cm * 20.5))):
         motor_pair.move_tank(motor_pair.PAIR_1, int(((40 - ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2), int(((40 + ((motion_sensor.tilt_angles()[0] / 10) * 2.0))) * 7.2))
         await runloop.sleep_ms(10)
     motor_pair.stop(motor_pair.PAIR_1)
@@ -30,7 +30,7 @@ async def task_1():
     await runloop.sleep_ms(500)
     motion_sensor.reset_yaw(0)
     motor_pair.move_tank(motor_pair.PAIR_1, int((25) * 7.2), int((-25) * 7.2))
-    await runloop.until(lambda: ((motion_sensor.tilt_angles()[0] / 10) > 88))
+    await runloop.until(lambda: (abs((motion_sensor.tilt_angles()[0] / 10)) > 88))
     motor_pair.stop(motor_pair.PAIR_1)
     await runloop.sleep_ms(500)
     await motor.run_for_degrees(port.C, 90, int((40) * 7.2))

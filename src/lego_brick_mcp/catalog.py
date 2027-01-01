@@ -457,6 +457,7 @@ CORE_SCRATCH_BLOCKS: tuple[BlockSpec, ...] = (
     BlockSpec("operator_and", "scratch3_core", "operators", "boolean", "{OPERAND1} and {OPERAND2}", ("OPERAND1", "OPERAND2")),
     BlockSpec("operator_or", "scratch3_core", "operators", "boolean", "{OPERAND1} or {OPERAND2}", ("OPERAND1", "OPERAND2")),
     BlockSpec("operator_not", "scratch3_core", "operators", "boolean", "not {OPERAND}", ("OPERAND",)),
+    BlockSpec("operator_mathop", "scratch3_core", "operators", "reporter", "{OPERATOR} of {NUM}", ("NUM",), ("OPERATOR",)),
     BlockSpec("procedures_definition", "scratch3_core", "my_blocks", "hat", "define {custom_block}", ("custom_block",)),
     BlockSpec("procedures_call", "scratch3_core", "my_blocks", "command", "call custom block"),
 )

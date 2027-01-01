@@ -126,8 +126,11 @@
             "kind": "binary",
             "op": ">",
             "left": {
-              "kind": "motor_position",
-              "port": "B"
+              "kind": "abs",
+              "operand": {
+                "kind": "motor_position",
+                "port": "B"
+              }
             },
             "right": {
               "kind": "binary",
@@ -249,22 +252,17 @@
           "wait_done": true,
           "condition": {
             "kind": "binary",
-            "op": "<",
+            "op": ">",
             "left": {
-              "kind": "motor_position",
-              "port": "B"
+              "kind": "abs",
+              "operand": {
+                "kind": "motor_position",
+                "port": "B"
+              }
             },
             "right": {
-              "kind": "binary",
-              "op": "*",
-              "left": {
-                "kind": "literal",
-                "value": 491
-              },
-              "right": {
-                "kind": "literal",
-                "value": -1
-              }
+              "kind": "literal",
+              "value": 491
             }
           },
           "body": [
@@ -364,15 +362,18 @@
           "wait_done": true,
           "condition": {
             "kind": "binary",
-            "op": "<",
+            "op": ">",
             "left": {
-              "kind": "sensor",
-              "sensor_type": "gyro",
-              "metric": "angle"
+              "kind": "abs",
+              "operand": {
+                "kind": "sensor",
+                "sensor_type": "gyro",
+                "metric": "angle"
+              }
             },
             "right": {
               "kind": "literal",
-              "value": -53
+              "value": 53
             }
           },
           "body": [],
@@ -420,8 +421,11 @@
             "kind": "binary",
             "op": ">",
             "left": {
-              "kind": "motor_position",
-              "port": "B"
+              "kind": "abs",
+              "operand": {
+                "kind": "motor_position",
+                "port": "B"
+              }
             },
             "right": {
               "kind": "binary",
@@ -577,22 +581,17 @@
           "wait_done": true,
           "condition": {
             "kind": "binary",
-            "op": "<",
+            "op": ">",
             "left": {
-              "kind": "motor_position",
-              "port": "B"
+              "kind": "abs",
+              "operand": {
+                "kind": "motor_position",
+                "port": "B"
+              }
             },
             "right": {
-              "kind": "binary",
-              "op": "*",
-              "left": {
-                "kind": "literal",
-                "value": 614
-              },
-              "right": {
-                "kind": "literal",
-                "value": -1
-              }
+              "kind": "literal",
+              "value": 614
             }
           },
           "body": [

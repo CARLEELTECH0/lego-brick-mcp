@@ -327,4 +327,9 @@ class ScratchBaseCompiler:
                 self.graph.set_input_block(bid, "OPERAND", inner)
             return bid
 
+        if expr.kind == "abs" and expr.operand:
+            bid = self.graph.add_block("operator_mathop", parent=parent_id, fields={"OPERATOR": ["abs", None]})
+            self.graph.blocks[bid]["inputs"]["NUM"] = self.compile_value_input(expr.operand, parent_id=bid, numeric=True)
+            return bid
+
         return self.compile_sensor_expr(expr, parent_id=parent_id)
