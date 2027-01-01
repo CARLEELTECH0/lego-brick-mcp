@@ -249,7 +249,10 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
                 self.graph.blocks[bid]["inputs"]["VALUE"] = self.compile_value_input(
                     action.value if action.value is not None else 1, bid, numeric=True
                 )
-                self.graph.blocks[bid]["inputs"]["SPEED"] = self.compile_value_input(action.speed, bid, numeric=True)
+                spd_val = action.speed
+                if isinstance(spd_val, (int, float)) and action.direction in ("backward", "counterclockwise", "left"):
+                    spd_val = -abs(spd_val)
+                self.graph.blocks[bid]["inputs"]["SPEED"] = self.compile_value_input(spd_val, bid, numeric=True)
                 return bid
             bid = self.graph.add_block("flippermotor_motorTurnForDirection", fields={"UNIT": [unit, None]})
             self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
@@ -270,7 +273,10 @@ class SpikeWordBlocksCompiler(ScratchBaseCompiler):
                 self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(
                     "flippermotor_single-motor-selector", "field_flippermotor_single-motor-selector", port, bid
                 )
-                self.graph.blocks[bid]["inputs"]["SPEED"] = self.compile_value_input(action.speed, bid, numeric=True)
+                spd_val = action.speed
+                if isinstance(spd_val, (int, float)) and action.direction in ("backward", "counterclockwise", "left"):
+                    spd_val = -abs(spd_val)
+                self.graph.blocks[bid]["inputs"]["SPEED"] = self.compile_value_input(spd_val, bid, numeric=True)
                 return bid
             bid = self.graph.add_block("flippermotor_motorStartDirection")
             self.graph.blocks[bid]["inputs"]["PORT"] = self.graph.add_shadow_menu(

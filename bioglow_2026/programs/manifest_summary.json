@@ -3,7 +3,7 @@
     "slug": "00_calibration_gyro",
     "slot": 0,
     "llsp3": "00_calibration_gyro.llsp3",
-    "size_bytes": 3187,
+    "size_bytes": 3190,
     "blocks": 44,
     "valid": true
   },
@@ -11,7 +11,7 @@
     "slug": "01_run1_left_M03_M05_M01",
     "slot": 1,
     "llsp3": "01_run1_left_M03_M05_M01.llsp3",
-    "size_bytes": 4835,
+    "size_bytes": 4834,
     "blocks": 157,
     "valid": true
   },
@@ -19,7 +19,7 @@
     "slug": "02_run2_left_M02_M08_M09",
     "slot": 2,
     "llsp3": "02_run2_left_M02_M08_M09.llsp3",
-    "size_bytes": 5028,
+    "size_bytes": 5026,
     "blocks": 172,
     "valid": true
   },
@@ -27,7 +27,7 @@
     "slug": "03_run3_left_M04_M06_M07",
     "slot": 3,
     "llsp3": "03_run3_left_M04_M06_M07.llsp3",
-    "size_bytes": 5125,
+    "size_bytes": 5124,
     "blocks": 174,
     "valid": true
   },
@@ -35,7 +35,7 @@
     "slug": "04_run4_right_M12_M11_M13",
     "slot": 4,
     "llsp3": "04_run4_right_M12_M11_M13.llsp3",
-    "size_bytes": 4639,
+    "size_bytes": 4637,
     "blocks": 137,
     "valid": true
   },
@@ -43,7 +43,7 @@
     "slug": "05_run5_right_M15_M14",
     "slot": 5,
     "llsp3": "05_run5_right_M15_M14.llsp3",
-    "size_bytes": 4027,
+    "size_bytes": 4026,
     "blocks": 96,
     "valid": true
   }
