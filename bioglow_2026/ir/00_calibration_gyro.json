@@ -50,7 +50,7 @@
   "procedures": [],
   "scripts": [
     {
-      "name": "Calibrate GyroStraight + GyroTurn + Port C",
+      "name": "Calibrate GyroStraight + GyroTurn + Front Motor",
       "trigger": {
         "kind": "program_start",
         "button": "center",
