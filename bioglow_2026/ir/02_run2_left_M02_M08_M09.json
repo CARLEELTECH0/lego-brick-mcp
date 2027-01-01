@@ -1,0 +1,373 @@
+{
+  "name": "02_BIOGLOW_Run2_M02_M08_M09",
+  "description": "Left Launch (Seed Basket + Port C Lift Fork): M02 Exploding Seeds, M08 Tangled, M09 Research Platform (collects 4 Seeds).",
+  "hub": "spike_prime",
+  "slot_index": 2,
+  "hardware": {
+    "left_motor": "A",
+    "right_motor": "B",
+    "wheel_diameter_mm": 56.0,
+    "axle_track_mm": 112.0,
+    "motors": [
+      {
+        "port": "A",
+        "motor_type": "medium",
+        "inverted": true
+      },
+      {
+        "port": "B",
+        "motor_type": "medium",
+        "inverted": false
+      },
+      {
+        "port": "C",
+        "motor_type": "large",
+        "inverted": false
+      },
+      {
+        "port": "D",
+        "motor_type": "large",
+        "inverted": false
+      }
+    ],
+    "sensors": [
+      {
+        "port": "E",
+        "sensor_type": "color",
+        "name": "left_color"
+      },
+      {
+        "port": "F",
+        "sensor_type": "color",
+        "name": "right_color"
+      }
+    ]
+  },
+  "variables": {
+    "dist_to_m02_cm": 52,
+    "dist_to_m08_cm": 38,
+    "lift_arm_deg": 140
+  },
+  "lists": {},
+  "procedures": [],
+  "scripts": [
+    {
+      "name": "Run 2 - Seeds + Canopy",
+      "trigger": {
+        "kind": "program_start",
+        "button": "center",
+        "color": "red",
+        "value": 15,
+        "unit": "cm",
+        "direction": "any"
+      },
+      "actions": [
+        {
+          "kind": "set_drive_motors",
+          "left_port": "A",
+          "right_port": "B",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "set_drive_speed",
+          "direction": "forward",
+          "unit": "rotations",
+          "speed": 45,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "display_text",
+          "direction": "forward",
+          "unit": "rotations",
+          "text": "R2",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "set_light",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "color": "yellow",
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "reset_gyro",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "forward",
+          "value": {
+            "kind": "var",
+            "name": "dist_to_m02_cm"
+          },
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "motor_run_for",
+          "port": "C",
+          "direction": "clockwise",
+          "value": 75,
+          "unit": "degrees",
+          "speed": 40,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "backward",
+          "value": 10,
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "motor_run_for",
+          "port": "C",
+          "direction": "counterclockwise",
+          "value": 75,
+          "unit": "degrees",
+          "speed": 40,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "turn_degrees",
+          "direction": "right",
+          "unit": "rotations",
+          "angle": 50,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "forward",
+          "value": {
+            "kind": "var",
+            "name": "dist_to_m08_cm"
+          },
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "motor_run_for",
+          "port": "C",
+          "direction": "counterclockwise",
+          "value": 60,
+          "unit": "degrees",
+          "speed": 45,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "turn_degrees",
+          "direction": "right",
+          "unit": "rotations",
+          "angle": 25,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "backward",
+          "value": 12,
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "turn_degrees",
+          "direction": "left",
+          "unit": "rotations",
+          "angle": 25,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "motor_run_for",
+          "port": "C",
+          "direction": "clockwise",
+          "value": 60,
+          "unit": "degrees",
+          "speed": 40,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "set_drive_speed",
+          "direction": "forward",
+          "unit": "rotations",
+          "speed": 30,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "forward",
+          "value": 15,
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "motor_run_for",
+          "port": "C",
+          "direction": "counterclockwise",
+          "value": {
+            "kind": "var",
+            "name": "lift_arm_deg"
+          },
+          "unit": "degrees",
+          "speed": 35,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "wait",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "duration": 0.4,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "backward",
+          "value": 20,
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "turn_degrees",
+          "direction": "left",
+          "unit": "rotations",
+          "angle": 50,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "set_drive_speed",
+          "direction": "forward",
+          "unit": "rotations",
+          "speed": 60,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "backward",
+          "value": 65,
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "beep",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "note": 74,
+          "duration": 0.25,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        }
+      ]
+    }
+  ]
+}

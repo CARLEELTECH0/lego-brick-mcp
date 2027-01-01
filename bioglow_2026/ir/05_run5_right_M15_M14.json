@@ -1,0 +1,294 @@
+{
+  "name": "05_BIOGLOW_Run5_M15_M14",
+  "description": "Right Launch (100% Passive Canopy Ramp + Hatch Pusher + Skylight Hook + Seed Basket): M15 at Mine Dock (40 pts) & M14 at City Dock (40 pts).",
+  "hub": "spike_prime",
+  "slot_index": 5,
+  "hardware": {
+    "left_motor": "A",
+    "right_motor": "B",
+    "wheel_diameter_mm": 56.0,
+    "axle_track_mm": 112.0,
+    "motors": [
+      {
+        "port": "A",
+        "motor_type": "medium",
+        "inverted": true
+      },
+      {
+        "port": "B",
+        "motor_type": "medium",
+        "inverted": false
+      },
+      {
+        "port": "C",
+        "motor_type": "large",
+        "inverted": false
+      },
+      {
+        "port": "D",
+        "motor_type": "large",
+        "inverted": false
+      }
+    ],
+    "sensors": [
+      {
+        "port": "E",
+        "sensor_type": "color",
+        "name": "left_color"
+      },
+      {
+        "port": "F",
+        "sensor_type": "color",
+        "name": "right_color"
+      }
+    ]
+  },
+  "variables": {
+    "dist_to_mine_dock_cm": 34,
+    "dist_to_city_dock_cm": 46
+  },
+  "lists": {},
+  "procedures": [],
+  "scripts": [
+    {
+      "name": "Run 5 - Mine Dock M15 + City Dock M14",
+      "trigger": {
+        "kind": "program_start",
+        "button": "center",
+        "color": "red",
+        "value": 15,
+        "unit": "cm",
+        "direction": "any"
+      },
+      "actions": [
+        {
+          "kind": "set_drive_motors",
+          "left_port": "A",
+          "right_port": "B",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "set_drive_speed",
+          "direction": "forward",
+          "unit": "rotations",
+          "speed": 35,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "display_text",
+          "direction": "forward",
+          "unit": "rotations",
+          "text": "R5",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "set_light",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "color": "magenta",
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "reset_gyro",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "forward",
+          "value": {
+            "kind": "var",
+            "name": "dist_to_mine_dock_cm"
+          },
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "wait",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "duration": 0.3,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "set_drive_speed",
+          "direction": "forward",
+          "unit": "rotations",
+          "speed": 28,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "backward",
+          "value": 24,
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "set_drive_speed",
+          "direction": "forward",
+          "unit": "rotations",
+          "speed": 40,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "turn_degrees",
+          "direction": "left",
+          "unit": "rotations",
+          "angle": 55,
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "forward",
+          "value": {
+            "kind": "var",
+            "name": "dist_to_city_dock_cm"
+          },
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "repeat",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "times": 3,
+          "body": [
+            {
+              "kind": "drive_for",
+              "direction": "backward",
+              "value": 3,
+              "unit": "cm",
+              "line": 1,
+              "wait_done": true,
+              "body": [],
+              "else_body": [],
+              "args": []
+            },
+            {
+              "kind": "drive_for",
+              "direction": "forward",
+              "value": 3,
+              "unit": "cm",
+              "line": 1,
+              "wait_done": true,
+              "body": [],
+              "else_body": [],
+              "args": []
+            }
+          ],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "wait",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "duration": 0.3,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "drive_for",
+          "direction": "backward",
+          "value": 30,
+          "unit": "cm",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "beep",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "note": 84,
+          "duration": 0.4,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "set_light",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "color": "green",
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        },
+        {
+          "kind": "stop_driving",
+          "direction": "forward",
+          "unit": "rotations",
+          "line": 1,
+          "wait_done": true,
+          "body": [],
+          "else_body": [],
+          "args": []
+        }
+      ]
+    }
+  ]
+}
